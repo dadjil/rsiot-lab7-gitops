@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rules
+  namespace: gitops25
+  labels: &labels
+    app: rules
+    org.bstu.course: RSIOT
+    org.bstu.variant: "25"
+    org.bstu.student.id: "230226"
+    org.bstu.slug: 230226-v25
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: rules
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/dadjil/rules:bootstrap
+          ports:
+            - name: http
+              containerPort: 8105
+          env:
+            - name: REDIS_URL
+              value: redis://127.0.0.1:6379/0
+            - name: STU_ID
+              value: "230226"
+            - name: STU_VARIANT
+              value: "25"
+            - name: TEMP_THRESHOLD
+              value: "60"
+            - name: PORT
+              value: "8105"
+            - name: APP_VERSION
+              value: bootstrap
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /live
+              port: http
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 150m
+              memory: 128Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+        - name: cache
+          image: redis:7-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499
+          ports:
+            - name: redis
+              containerPort: 6379
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
