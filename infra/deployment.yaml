@@ -1,4 +1,4 @@
-apiVersion: apps/v1
+﻿apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: rules
@@ -41,7 +41,7 @@ spec:
             - name: PORT
               value: "8105"
             - name: APP_VERSION
-              value: da64d7ba2208e39dd7b4e56988345c4b2aa2df2e
+              value: 2ffbe8dd3429693710014a95443bbc8b1e7f2427
           readinessProbe:
             httpGet:
               path: /ready
@@ -71,3 +71,4 @@ spec:
             limits:
               cpu: 100m
               memory: 128Mi
+
