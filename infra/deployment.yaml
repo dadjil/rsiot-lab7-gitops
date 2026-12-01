@@ -25,7 +25,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: ghcr.io/dadjil/rules:da64d7ba2208e39dd7b4e56988345c4b2aa2df2e
+          image: ghcr.io/dadjil/rules:2ffbe8dd3429693710014a95443bbc8b1e7f2427
           ports:
             - name: http
               containerPort: 8105
