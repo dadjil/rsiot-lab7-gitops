@@ -25,7 +25,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: ghcr.io/dadjil/rules:bootstrap
+          image: ghcr.io/dadjil/rules:da64d7ba2208e39dd7b4e56988345c4b2aa2df2e
           ports:
             - name: http
               containerPort: 8105
@@ -41,7 +41,7 @@ spec:
             - name: PORT
               value: "8105"
             - name: APP_VERSION
-              value: bootstrap
+              value: da64d7ba2208e39dd7b4e56988345c4b2aa2df2e
           readinessProbe:
             httpGet:
               path: /ready
