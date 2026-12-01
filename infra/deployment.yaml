@@ -10,7 +10,7 @@ metadata:
     org.bstu.student.id: "230226"
     org.bstu.slug: 230226-v25
 spec:
-  replicas: 0
+  replicas: 2
   strategy:
     type: RollingUpdate
     rollingUpdate:
